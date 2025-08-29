@@ -1,0 +1,376 @@
+/* 内容显示区域 */
+#content-area {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1.5rem 0.5rem; /* 修改：将padding左右值调整为0.5rem，与.intro卡片保持一致 */
+    margin-top: 1rem;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+}
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+    font-size: 20px; /* 默认使用20px字体 */
+}
+
+/* 头部样式 */
+header {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 1rem;
+    font-size: 1.8em;
+}
+
+.main-menu {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.main-menu li {
+    margin: 0.5rem;
+}
+
+.main-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.main-menu a:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 字体控制区域 */
+.font-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0.5rem 0; /* 减少上下边距 */
+    flex-wrap: wrap;
+}
+
+.font-controls label {
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+#font-size-slider {
+    width: 200px;
+    height: 10px;
+    border-radius: 5px;
+    background: #ddd;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#font-size-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #1abc9c;
+    cursor: pointer;
+    transform: translateY(-7.5px); /* 添加：向上移动7.5px */
+}
+
+#font-size-slider::-moz-range-thumb {
+    -moz-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #1abc9c;
+    cursor: pointer;
+    transform: translateY(-7.5px); /* 添加：向上移动7.5px */
+}
+
+#font-size-slider::-webkit-slider-runnable-track {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    border-radius: 5px;
+    background: #ddd;
+    outline: none;
+}
+
+#font-size-slider::-moz-range-track {
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    border-radius: 5px;
+    background: #ddd;
+    outline: none;
+}
+
+#font-size-value {
+    font-weight: bold;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* 主要内容区域 */
+main {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.5rem;
+}
+
+.intro {
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+    color: white;
+    padding: 0.7rem; /* 进一步减小内边距使高度更窄 */
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 1rem; /* 修改：将底部外边距从2rem缩短为1rem，以减小与分类卡片的距离 */
+    text-align: center;
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+}
+
+.intro h2 {
+    font-size: 1.4em; /* 稍微减小字体大小以适应更窄的高度 */
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* 分类区域 */
+.category {
+    margin-bottom: 2rem;
+    margin-left: 1rem; /* 添加左侧边距，使分类标题往右移动 */
+}
+
+.category h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #1abc9c;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.4em;
+}
+
+.sub-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* 调整最小宽度为230px，减小卡片长度 */
+    gap: 1.5rem; /* 减小卡片之间的间距 */
+    margin-left: 1rem; /* 添加左侧边距，使子分类卡片往右移动 */
+    margin-right: 1rem; /* 添加右侧边距，确保右侧留白一致 */
+}
+
+.sub-category {
+    background-color: #f8f9fa;
+    padding: 1rem; /* 减小内边距 */
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid #e9ecef;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.sub-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.sub-category h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.2em;
+}
+
+/* 按钮样式 */
+button {
+    background: linear-gradient(135deg, #1abc9c, #16a085);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #16a085, #1abc9c);
+    transform: scale(1.05);
+}
+
+/* 食物列表样式 */
+.food-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem; /* 减小食物项之间的间距 */
+    margin: 0.4rem 0; /* 减小食物列表的上下边距 */
+}
+
+.food-item {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem; /* 保持原有间距 */
+    padding: 0.15rem 0.25rem; /* 减小内边距使食物项更紧凑 */
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    font-size: 1.1em; /* 稍微减小字体大小 */
+}
+
+.food-icon {
+    font-size: 1.1em; /* 稍微减小图标大小 */
+    min-width: 16px; /* 减小最小宽度 */
+}
+
+.food-name {
+    color: #333;
+    font-size: 0.85em; /* 减小文字大小 */
+}
+
+/* 绿灯食物样式 */
+.food-list .green-light {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+/* 黄灯食物样式 */
+.food-list .yellow-light {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+}
+
+/* 红灯食物样式 */
+.food-list .red-light {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+/* 图文食谱样式 */
+.recipe-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.recipe-item {
+    background-color: #f8f9fa;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    text-align: center;
+    width: calc(25% - 1rem);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    cursor: pointer;
+    font-size: 0.8em; /* 减小字体大小 */
+}
+
+.recipe-item:hover {
+    transform: scale(1.05);
+}
+
+.recipe-item img {
+    max-width: 100%;
+    height: 120px; /* 固定图片高度 */
+    object-fit: cover; /* 保持图片比例 */
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.recipe-item h4 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 1em; /* 调整标题字体大小 */
+}
+
+.recipe-item p {
+    color: #666;
+    line-height: 1.5;
+    font-size: 0.9em; /* 调整段落字体大小 */
+}
+
+/* 建议内容样式 */
+.advice-content {
+    margin-left: 2rem; /* 添加左侧边距，使建议内容整体右移 */
+}
+
+.advice-content h2 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.6em;
+    margin-top: -4rem; /* 修改：将顶部外边距设置为-4rem，使其与.intro h2的间隙一致 */
+}
+
+.advice-content h3 {
+    color: #3498db;
+    margin: 1.5rem 0 1rem 0;
+    font-size: 1.3em;
+    border-left: 4px solid #1abc9c;
+    padding-left: 0.8rem;
+}
+
+/* 食物分类标题特定样式（更小的字体） */
+.advice-content h3.food-category-title {
+    font-size: 0.9em;
+    border-left: none;
+    padding-left: 0;
+}
+
+/* 无左侧边框标题样式 */
+.advice-content h3.no-left-border {
+    border-left: none;
+    padding-left: 0;
+}
+
+.advice-content ul {
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+}
+
+.advice-content ol {
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+}
+
+.advice-content li {
+    margin-bottom: 0.5rem;
+    line-height: 1.7;
+}
+
+/* 返回按钮样式 */
+.back-button {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    margin-bottom: 1.5rem;
+    margin-left: 2rem; /* 添加左侧边距，使返回按钮右移 */
+    position: relative;
+    z-index: 1000;
+}
+
+/* 悬浮返回按钮样式 */
+.back-button.floating {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+}

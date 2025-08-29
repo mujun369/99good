@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>久久好 - 父母健康的安心宝</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="large-font">
+    <header>
+        <h1>久久好 - 父母健康的安心宝</h1>
+        <div class="font-controls">
+            <label for="font-size-slider">字体大小:</label>
+            <input type="range" id="font-size-slider" min="20" max="30" value="20" oninput="changeFontSize(this.value)">
+            <span id="font-size-value">20px</span>
+        </div>
+        <nav>
+            <ul class="main-menu">
+                <li><a href="#vascular">血管年轻</a></li>
+                <li><a href="#liver">肝胆活力</a></li>
+                <li><a href="#kidney">肾本稳固</a></li>
+                <li><a href="#digestive">肠胃和顺</a></li>
+                <li><a href="#lung">肺气通畅</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2 class="slogan-card">好饮食 + 好运动 + 好习惯 = 久久好身体</h2>
+        </section>
+
+        <div id="content-area">
+            <!-- 默认显示所有分类 -->
+            <section id="vascular" class="category">
+                <h2>血管年轻</h2>
+                <div class="sub-categories">
+                    <div class="sub-category">
+                        <h3>动脉硬化</h3>
+                        <button onclick="showAdvice('arteriosclerosis')">查看建议</button>
+                    </div>
+                    <div class="sub-category">
+                        <h3>高血脂</h3>
+                        <button onclick="showAdvice('hyperlipidemia')">查看建议</button>
+                    </div>
+                    <div class="sub-category">
+                        <h3>高血压</h3>
+                        <button onclick="showAdvice('hypertension')">查看建议</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="liver" class="category">
+                <h2>肝胆活力</h2>
+                <div class="sub-categories">
+                    <div class="sub-category">
+                        <h3>脂肪肝</h3>
+                        <button onclick="showAdvice('fatty-liver')">查看建议</button>
+                    </div>
+                    <div class="sub-category">
+                        <h3>胆囊炎</h3>
+                        <button onclick="showAdvice('cholecystitis')">查看建议</button>
+                    </div>
+                    <div class="sub-category">
+                        <h3>高血糖</h3>
+                        <button onclick="showAdvice('hyperglycemia')">查看建议</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="kidney" class="category">
+                <h2>肾本稳固</h2>
+                <div class="sub-categories">
+                    <div class="sub-category">
+                        <h3>高尿酸</h3>
+                        <button onclick="showAdvice('hyperuricemia')">查看建议</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="digestive" class="category">
+                <h2>肠胃和顺</h2>
+                <div class="sub-categories">
+                    <div class="sub-category">
+                        <h3>慢性胃炎</h3>
+                        <button onclick="showAdvice('chronic-gastritis')">查看建议</button>
+                    </div>
+                    <div class="sub-category">
+                        <h3>胃反酸</h3>
+                        <button onclick="showAdvice('acid-reflux')">查看建议</button>
+                    </div>
+                 
+                   
+                </div>
+            </section>
+
+            <section id="lung" class="category">
+                <h2>肺气通畅</h2>
+                <div class="sub-categories">
+                    <div class="sub-category">
+                        <h3>慢性支气管炎</h3>
+                        <button onclick="showAdvice('bronchitis')">查看建议</button>
+                    </div>
+                    <div class="sub-category">
+                        <h3>肺结节</h3>
+                        <button onclick="showAdvice('pulmonary-nodules')">查看建议</button>
+                    </div>
+                    
+                </div>
+            </section>
+
+            
+        </div>
+    </main>
+
+    <!-- 免责声明链接 -->
+    <footer style="text-align: center; padding: 20px;">
+        <a href="#" onclick="showDisclaimer(); return false;">免责声明</a>
+    </footer>
+
+    <!-- 免责声明模态框 -->
+    <div id="disclaimer-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; padding: 20px; border-radius: 8px; max-width: 80%; max-height: 80%; overflow-y: auto;">
+            <div id="disclaimer-content" style="text-align: left; font-size: 14px; line-height: 1.6;">
+                <h1 style="text-align: center; font-size: 24px;">免责声明</h1>
+
+                <p>欢迎使用【久久好】！我们致力于为您提供科学、便捷的慢性病养生参考信息。在您使用本产品前，请您<b>务必仔细阅读并充分理解</b>以下免责声明：</p>
+
+                <h2 style="font-size: 18px;">一、 产品性质声明</h2>
+
+                <p>本产品所提供的所有内容，包括但不限于文字、图片、数据、音频等（以下简称"内容"），<b>仅作为一般性的健康信息参考和科普教育用途，绝不替代专业的医疗诊断、治疗建议或处方</b>。本产品<b>不是医疗设备或软件</b>，所提供的建议<b>不是医疗意见</b>。</p>
+
+                <h2 style="font-size: 18px;">二、 非医疗建议</h2>
+
+                <p>本产品提供的饮食、运动、生活管理等建议，是基于公开的医学知识和养生理念整理的通用性建议，<b>并非为您个人量身定制的治疗方案</b>。每个人的身体状况、病情严重程度、并发症、药物过敏史等均不相同，因此这些建议<b>可能不适用于所有用户</b>。</p>
+
+                <h2 style="font-size: 18px;">三、 不能替代医生指导</h2>
+
+                <p><b>您目前正在进行的任何医疗治疗，请务必严格遵守主治医师或专业医疗人员的指导意见。</b> 在使用本产品的任何建议前，<b>特别是尝试新的饮食、运动或改变生活习惯前，请务必咨询您的医生或其他合格的医疗提供者</b>，以确保其适合您的个人健康状况。<b>切勿因为使用本产品内容而忽视、延迟或拒绝接受专业的医疗建议。</b></p>
+
+                <h2 style="font-size: 18px;">四、 信息局限性</h2>
+
+                <p>我们尽最大努力确保所提供内容的准确性和时效性。但医学知识在不断更新发展，且信息收集可能存在滞后性或疏漏，因此我们<b>不保证所有信息的绝对准确性、完整性和时效性</b>。对于这些信息的任何错误、遗漏或不准确，我们不承担任何责任。</p>
+
+                <h2 style="font-size: 18px;">五、 用户责任与风险承担</h2>
+
+                <p>您因依赖本产品提供的信息而做出的任何决定或采取的任何行动，所产生的<b>一切风险和后果均将由您自行承担</b>。【康养知心】及其关联方对由此可能直接或间接导致的任何损失、损害（包括但不限于人身伤害、财产损失等）<b>不承担任何法律责任</b>。</p>
+
+                <h2 style="font-size: 18px;">六、 紧急情况</h2>
+
+                <p>如果您出现任何急症、身体严重不适或健康危机，<b>请立即拨打急救电话或前往最近医院的急诊室</b>寻求帮助，<b>不要依赖本产品处理紧急医疗情况</b>。</p>
+
+                <hr>
+
+                <p style="text-align: center;"><b>感谢您的理解与支持。</b></p>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="closeDisclaimer()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        // 显示免责声明
+        function showDisclaimer() {
+            document.getElementById('disclaimer-modal').style.display = 'block';
+        }
+
+        // 关闭免责声明
+        function closeDisclaimer() {
+            document.getElementById('disclaimer-modal').style.display = 'none';
+        }
+
+        // 点击模态框外部区域关闭
+        document.getElementById('disclaimer-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDisclaimer();
+            }
+        });
+    </script>
+</body>
+</html>
